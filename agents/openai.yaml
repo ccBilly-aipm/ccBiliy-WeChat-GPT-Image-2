@@ -1,0 +1,51 @@
+# Codex agent configuration for ccBiliy-WeChat-GPT-Image-2
+#
+# This file is read by Codex CLI when the skill is invoked via
+# `Use $ccBiliy-WeChat-GPT-Image-2 ...`. It mirrors the agents/openai.yaml
+# shape used by ian-xiaohei-illustrations 1.0 and ian-xiaohei-scenes 2.0.
+
+name: ccBiliy-WeChat-GPT-Image-2
+provider: openai
+model: gpt-5
+
+# Image generation must use $imagegen, which is gpt-image-2 under codex-cli ≥ 0.130.
+tools:
+  - read
+  - write
+  - edit
+  - bash
+  - image_gen
+
+# Behavior policy
+policy:
+  default_mode: A          # safe: Codex only generates, host does cp/sips
+  allow_mode_b: false      # set true only when user explicitly opts in for batch
+  bash_timeout_ms: 300000  # 5 min; complex prompts can take up to 2 min
+  workspace_sandbox: workspace-write
+
+# Output policy
+output:
+  default_dir: "~/Downloads"
+  folder_pattern: "{article_slug}-xiaohei-images"
+  filename_pattern: "{index:02d}-{shot_title_slug}.png"
+  on_conflict: append_v2   # do not overwrite by default
+  default_aspect: "16:9"
+  default_request_size: "1536x864"
+
+# Visual DNA references the skill must keep in mind
+visual_dna:
+  background: "#FFFFFF"
+  line_style: "hand-drawn, slightly wobbly, black"
+  character_ip: "xiaohei"
+  color_rules:
+    black: "main line art, xiaohei, structure"
+    orange: "main flow, path, arrows"
+    red: "warnings, problems, results"
+    blue: "secondary notes, system state"
+  forbidden:
+    - "PPT-style infographic"
+    - "commercial vector illustration"
+    - "cute mascot / children's cartoon"
+    - "realistic UI / app interface"
+    - "gradient / shadow / paper texture"
+    - "top-left structure-type title"

@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# 编辑器临时文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python（如果以后加脚本）
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Codex 本地数据（绝不能提交）
+.codex/
+generated_images/
+
+# 用户自己的素材 / 测试输出（不入 git）
+test-output/
+local/
+*.local
+
+# 打包产物
+dist/
+*.skill
+*.zip
