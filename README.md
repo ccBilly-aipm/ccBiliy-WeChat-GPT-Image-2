@@ -223,7 +223,7 @@ Use $ccBiliy-WeChat-GPT-Image-2 帮我编辑这张图，去掉左上角的"流�
 .
 ├── README.md                       本文件
 ├── SKILL.md                        skill 主流程（Codex 加载入口）
-├── LICENSE                         MIT
+├── LICENSE                         MITNC-1.0
 ├── .gitignore
 ├── agents/
 │   └── openai.yaml                 Codex agent 配置（mode A / 输出策略）
@@ -282,7 +282,9 @@ Use $ccBiliy-WeChat-GPT-Image-2 帮我编辑这张图，去掉左上角的"流�
 
 ## License
 
-MIT License. See [LICENSE](LICENSE)。
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+MITNC-1.0（MIT + NO CLAUDE）。详见 [LICENSE](LICENSE)。
 
 本仓库为衍生作品，所有上游版权归各自作者。
 
